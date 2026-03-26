@@ -1,0 +1,8 @@
+# Sample Python code to track frequency
+wingo_results = ["Big Red", "Small Green", "Big Red", "Big Red", "Small Green"]
+
+frequency = {}
+for result in wingo_results:
+    frequency[result] = frequency.get(result, 0) + 1
+
+print("Frequency of each result:", frequency)
