@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WINGO Demo Game</title>
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background: #111;
+        color: #fff;
+    }
+    h1 {
+        color: gold;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .result {
+        font-size: 24px;
+        margin: 20px;
+    }
+    .history {
+        margin-top: 20px;
+    }
+    .box {
+        display: inline-block;
+        padding: 10px;
+        margin: 5px;
+        border-radius: 5px;
+    }
+    .red { background: red; }
+    .green { background: green; }
+    .blue { background: blue; }
+    .yellow { background: goldenrod; }
+</style>
+</head>
+<body>
+
+<h1>WINGO Demo Game</h1>
+
+<div class="result" id="result">Click Start</div>
+
+<button onclick="playGame()">START</button>
+
+<div class="history" id="history"></div>
+
+<script>
+let history = [];
+
+function playGame() {
+    let colors = ["Red", "Green", "Blue", "Yellow"];
+    let size = Math.random() > 0.5 ? "Big" : "Small";
+    let color = colors[Math.floor(Math.random() * colors.length)];
+
+    let result = size + " " + color;
+
+    document.getElementById("result").innerText = result;
+
+    history.unshift(result);
+    updateHistory();
+}
+
+function updateHistory() {
+    let html = "";
+    history.slice(0, 10).forEach(item => {
+        let colorClass = item.toLowerCase().split(" ")[1];
+        html += `<div class="box ${colorClass}">${item}</div>`;
+    });
+    document.getElementById("history").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
